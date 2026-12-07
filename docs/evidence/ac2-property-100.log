@@ -1,0 +1,7 @@
+# AC2 property test: 100 fixed-seed random cases
+examples=100
+requested=848 kept=219 discarded=629
+discard_duration=132 discard_sensitive=310 discard_overlap=187
+kept_duration_min=30023 kept_duration_max=58949
+line_adjacency_assertions=2600
+result=PASS

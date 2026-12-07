@@ -1,0 +1,23 @@
+# AC1 constructed cases: expected vs actual
+cases=14
+
+| case | scenario | clip | expected | actual | result |
+| --- | --- | --- | --- | --- | --- |
+| C01 | 过短：单句 4s，后面没有可扩展句子 → duration | P1 | discarded [0-4000] 4000ms reason=duration adj=extended | discarded [0-4000] 4000ms reason=duration adj=extended | PASS |
+| C02 | 过短：20s 向后扩展到 30s 边界 | P1 | kept [10000-40000] 30000ms reason=None adj=extended | kept [10000-40000] 30000ms reason=None adj=extended | PASS |
+| C03 | 过长：70s 向前收缩到 60s 边界 | P1 | kept [0-60000] 60000ms reason=None adj=contracted | kept [0-60000] 60000ms reason=None adj=contracted | PASS |
+| C04 | 句中切断：起点在行中，跨行未结束句子被保留并吸附 | P1 | kept [0-40000] 40000ms reason=None adj=none | kept [0-40000] 40000ms reason=None adj=none | PASS |
+| C05 | 句中切断：终点在句中，起点落在合并句内 | P1 | kept [10000-50000] 40000ms reason=None adj=none | kept [10000-50000] 40000ms reason=None adj=none | PASS |
+| C06 | 重叠 > 50%：两条吸附后完全重叠，只保留排名靠前的 | A | kept [0-30000] 30000ms reason=None adj=extended | kept [0-30000] 30000ms reason=None adj=extended | PASS |
+| C06 | 重叠 > 50%：两条吸附后完全重叠，只保留排名靠前的 | B | discarded [0-30000] 30000ms reason=overlap adj=none | discarded [0-30000] 30000ms reason=overlap adj=none | PASS |
+| C07 | 重叠 = 33%：不超过 50%，两条都保留 | A | kept [0-30000] 30000ms reason=None adj=extended | kept [0-30000] 30000ms reason=None adj=extended | PASS |
+| C07 | 重叠 = 33%：不超过 50%，两条都保留 | B | kept [20000-50000] 30000ms reason=None adj=extended | kept [20000-50000] 30000ms reason=None adj=extended | PASS |
+| C08 | 敏感段 pending：吸附后的切片与敏感段交集 → sensitive | P1 | discarded [0-40000] 40000ms reason=sensitive adj=none | discarded [0-40000] 40000ms reason=sensitive adj=none | PASS |
+| C09 | 敏感段 remove：命中即丢弃 | P1 | discarded [0-40000] 40000ms reason=sensitive adj=none | discarded [0-40000] 40000ms reason=sensitive adj=none | PASS |
+| C10 | 敏感段 keep：不属于屏蔽 disposition，切片保留 | P1 | kept [0-40000] 40000ms reason=None adj=none | kept [0-40000] 40000ms reason=None adj=none | PASS |
+| C11 | 停顿 ≥ 0.5s 作为句子边界；不足 0.5s 且无标点则合并 | P1 | kept [6000-42000] 36000ms reason=None adj=extended | kept [6000-42000] 36000ms reason=None adj=extended | PASS |
+| C12 | 逐字时间戳优先：句子吸附到 word 边界，而非按字数推算 | P1 | kept [0-30500] 30500ms reason=None adj=none | kept [0-30500] 30500ms reason=None adj=none | PASS |
+| C13 | 收缩后仍 < 30s：首句 20s + 很长的第二句 → duration | P1 | discarded [0-20000] 20000ms reason=duration adj=contracted | discarded [0-20000] 20000ms reason=duration adj=contracted | PASS |
+| C14 | 先补足时长再查敏感：扩展到 30s 后命中敏感段 → sensitive | P1 | discarded [0-30000] 30000ms reason=sensitive adj=extended | discarded [0-30000] 30000ms reason=sensitive adj=extended | PASS |
+
+failures=0

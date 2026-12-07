@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clawhunt-2329-slice-snap"
+version = "1.0.0"
+description = "Snap model-proposed clips to ASR sentence boundaries and enforce 30-60s."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn==0.55.0",
+    "SQLAlchemy==2.1.10",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.9",
+    "pydantic-settings==2.16.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

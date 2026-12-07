@@ -1,0 +1,180 @@
+$ python scripts/demo.py
+{
+  "schema_version": 1,
+  "config": {
+    "min_ms": 30000,
+    "max_ms": 60000,
+    "pause_ms": 500,
+    "overlap_ratio": 0.5
+  },
+  "stats": {
+    "requested": 5,
+    "kept": 1,
+    "discarded": 4,
+    "discard_reasons": {
+      "duration": 1,
+      "sensitive": 2,
+      "overlap": 1
+    }
+  },
+  "sentences": [
+    {
+      "start_ms": 0,
+      "end_ms": 10000,
+      "line_start": 0,
+      "line_end": 0,
+      "text": "演示句 1。"
+    },
+    {
+      "start_ms": 10000,
+      "end_ms": 20000,
+      "line_start": 1,
+      "line_end": 1,
+      "text": "演示句 2。"
+    },
+    {
+      "start_ms": 20000,
+      "end_ms": 30000,
+      "line_start": 2,
+      "line_end": 2,
+      "text": "演示句 3。"
+    },
+    {
+      "start_ms": 30000,
+      "end_ms": 40000,
+      "line_start": 3,
+      "line_end": 3,
+      "text": "演示句 4。"
+    },
+    {
+      "start_ms": 40000,
+      "end_ms": 50000,
+      "line_start": 4,
+      "line_end": 4,
+      "text": "演示句 5。"
+    },
+    {
+      "start_ms": 50000,
+      "end_ms": 60000,
+      "line_start": 5,
+      "line_end": 5,
+      "text": "演示句 6。"
+    },
+    {
+      "start_ms": 60000,
+      "end_ms": 70000,
+      "line_start": 6,
+      "line_end": 6,
+      "text": "演示句 7。"
+    },
+    {
+      "start_ms": 70000,
+      "end_ms": 80000,
+      "line_start": 7,
+      "line_end": 7,
+      "text": "演示句 8。"
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "P1",
+      "rank": 1,
+      "title": null,
+      "requested_start_ms": 5000,
+      "requested_end_ms": 35000,
+      "start_ms": 0,
+      "end_ms": 40000,
+      "duration_ms": 40000,
+      "status": "discarded",
+      "discard_reason": "sensitive",
+      "adjustment": "none",
+      "overlap_with": "contact",
+      "lines": []
+    },
+    {
+      "clip_id": "P2",
+      "rank": 2,
+      "title": null,
+      "requested_start_ms": 72000,
+      "requested_end_ms": 78000,
+      "start_ms": 70000,
+      "end_ms": 80000,
+      "duration_ms": 10000,
+      "status": "discarded",
+      "discard_reason": "duration",
+      "adjustment": "extended",
+      "overlap_with": null,
+      "lines": []
+    },
+    {
+      "clip_id": "P3",
+      "rank": 3,
+      "title": null,
+      "requested_start_ms": 40000,
+      "requested_end_ms": 55000,
+      "start_ms": 40000,
+      "end_ms": 70000,
+      "duration_ms": 30000,
+      "status": "kept",
+      "discard_reason": null,
+      "adjustment": "extended",
+      "overlap_with": null,
+      "lines": [
+        {
+          "index": 4,
+          "start_ms": 40000,
+          "end_ms": 50000,
+          "text": "演示句 5。"
+        },
+        {
+          "index": 5,
+          "start_ms": 50000,
+          "end_ms": 60000,
+          "text": "演示句 6。"
+        },
+        {
+          "index": 6,
+          "start_ms": 60000,
+          "end_ms": 70000,
+          "text": "演示句 7。"
+        }
+      ]
+    },
+    {
+      "clip_id": "P4",
+      "rank": 4,
+      "title": null,
+      "requested_start_ms": 20000,
+      "requested_end_ms": 55000,
+      "start_ms": 20000,
+      "end_ms": 60000,
+      "duration_ms": 40000,
+      "status": "discarded",
+      "discard_reason": "sensitive",
+      "adjustment": "none",
+      "overlap_with": "contact",
+      "lines": []
+    },
+    {
+      "clip_id": "P5",
+      "rank": 5,
+      "title": null,
+      "requested_start_ms": 41000,
+      "requested_end_ms": 45000,
+      "start_ms": 40000,
+      "end_ms": 70000,
+      "duration_ms": 30000,
+      "status": "discarded",
+      "discard_reason": "overlap",
+      "adjustment": "extended",
+      "overlap_with": "P3",
+      "lines": []
+    }
+  ]
+}
+
+$ python scripts/demo.py --persist
+persisted ip_output_versions id=dec882b1-fbfe-4e56-b19a-969c91af47e9 version_no=1
+
+$ python scripts/demo.py --persist   # second run
+persisted ip_output_versions id=19bfd76c-6d48-4520-a503-8b9d3d3a6c8d version_no=2

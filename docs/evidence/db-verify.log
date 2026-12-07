@@ -1,0 +1,4 @@
+$ python _check_db.py
+tables: ['alembic_version', 'ip_output_versions']
+alembic_version: ['20261207_0001']
+rows(version_no, output_type, clips): [(1, 'clip_script', 5), (2, 'clip_script', 5)]
