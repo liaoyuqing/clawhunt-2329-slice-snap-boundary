@@ -110,14 +110,14 @@ python scripts/demo.py
 python scripts/demo.py --persist
 ```
 
-演示输入 8 个 10 秒句子，5 条候选切片加 1 个敏感段。实测摘要（完整 JSON 见 `docs/evidence/demo-cli.log`）：
+演示输入 8 个 10 秒句子，5 条候选切片加 1 个敏感段（30–35 s，`pending` / `contact`）。实测摘要（完整 JSON 见 `docs/evidence/demo-cli.log`）：
 
 ```text
-stats: requested=5 kept=2 discarded=3
-  P1 kept       [0, 40000]     40000 ms  adjustment=none
+stats: requested=5 kept=1 discarded=4
+  P1 discarded  sensitive (contact)  [0, 40000] 40000 ms
   P2 discarded  duration
   P3 kept       [40000, 70000] 30000 ms  adjustment=extended
-  P4 discarded  sensitive
+  P4 discarded  sensitive (contact)  [20000, 60000] 40000 ms
   P5 discarded  overlap (with P3)
 persisted ip_output_versions version_no=1
 persisted ip_output_versions version_no=2   # 第二次运行
